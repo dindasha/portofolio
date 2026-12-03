@@ -5,8 +5,8 @@ export const SEED_DATA: PortfolioData = {
   profile: {
     id: 1,
     name: 'Dinda Shaumi Salsabila',
-    email: 'dinda.placeholder@email.com',
-    linkedin: 'https://linkedin.com/in/dinda-shaumi-salsabila',
+    email: 'dindashaumi67@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/dindashas/',
     github: 'https://github.com/dindasha',
     photo: '/images/dinda.jpg',
     location: 'Bandar Lampung, Indonesia',

@@ -7,8 +7,8 @@
 create table if not exists public.profile (
   id integer primary key default 1 check (id = 1),
   name text not null default 'Dinda Shaumi Salsabila',
-  email text default 'dinda.placeholder@email.com',
-  linkedin text default 'https://linkedin.com/in/dinda-shaumi-salsabila',
+  email text default 'dindashaumi67@gmail.com',
+  linkedin text default 'https://www.linkedin.com/in/dindashas/',
   github text default 'https://github.com/dindasha',
   photo text default '/images/dinda.jpg',
   location text default 'Bandar Lampung, Indonesia',

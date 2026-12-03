@@ -306,11 +306,6 @@ export function PortfolioView({ data }: { data: PortfolioData }) {
                 {t.nav_contact}
               </a>
             </li>
-            <li>
-              <Link href="/admin" onClick={() => setMenuOpen(false)}>
-                Admin
-              </Link>
-            </li>
           </ul>
 
           {/* Language Dropdown */}
@@ -440,6 +435,12 @@ export function PortfolioView({ data }: { data: PortfolioData }) {
 
           {/* LANYARD PHYSICS BADGE */}
           <div className="stage">
+            <div className="stage-halo" aria-hidden="true" />
+            <div className="stage-ring" aria-hidden="true" />
+            <span className="float-chip fc-1" aria-hidden="true">UI/UX Design</span>
+            <span className="float-chip fc-2" aria-hidden="true">Front-End Dev</span>
+            <span className="float-chip fc-3" aria-hidden="true">Quality Assurance</span>
+
             <div className="rig" ref={rigRef}>
               <div className="strap" />
               <div className="clip" />
@@ -460,7 +461,6 @@ export function PortfolioView({ data }: { data: PortfolioData }) {
                 </div>
               </div>
             </div>
-            <p className="hint">{t.drag}</p>
           </div>
         </section>
 

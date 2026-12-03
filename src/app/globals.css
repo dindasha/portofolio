@@ -328,10 +328,108 @@ a {
 /* lanyard */
 .stage {
   position: relative;
-  height: 560px;
+  height: 620px;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   touch-action: none;
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.stage-halo {
+  position: absolute;
+  top: 165px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pink) 28%, transparent) 0%,
+    color-mix(in srgb, var(--lilac) 22%, transparent) 45%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation: pulseHalo 6s ease-in-out infinite;
+}
+
+.stage-ring {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 28%, transparent);
+  pointer-events: none;
+  animation: spinSlow 42s linear infinite;
+}
+
+.float-chip {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.float-chip.fc-1 {
+  top: 130px;
+  left: 2%;
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-chip.fc-2 {
+  top: 235px;
+  right: 0;
+  animation: floatSlow 6.5s ease-in-out 0.8s infinite;
+}
+
+.float-chip.fc-3 {
+  bottom: 72px;
+  left: 4%;
+  animation: floatSlow 6s ease-in-out 1.5s infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
 }
 
 .rig {
@@ -342,14 +440,15 @@ a {
   height: 0;
   transform-origin: 0 0;
   will-change: transform;
+  z-index: 2;
 }
 
 .strap {
   position: absolute;
-  left: -13px;
+  left: -14px;
   top: 0;
-  width: 26px;
-  height: 290px;
+  width: 28px;
+  height: 270px;
   border-radius: 0 0 6px 6px;
   background: repeating-linear-gradient(
     135deg,
@@ -362,9 +461,9 @@ a {
 
 .clip {
   position: absolute;
-  left: -12px;
-  top: 284px;
-  width: 24px;
+  left: -13px;
+  top: 264px;
+  width: 26px;
   height: 30px;
   border-radius: 6px 6px 12px 12px;
   background: linear-gradient(160deg, #fff, #c9c3d6 55%, #8d84a3);
@@ -373,12 +472,12 @@ a {
 
 .badge {
   position: absolute;
-  left: -115px;
-  top: 310px;
-  width: 230px;
-  height: 330px;
-  border-radius: 26px;
-  padding: 18px;
+  left: -135px;
+  top: 290px;
+  width: 270px;
+  height: 385px;
+  border-radius: 28px;
+  padding: 20px;
   cursor: grab;
   color: #2b1b3d;
   background: linear-gradient(
@@ -413,7 +512,7 @@ a {
 }
 
 .slot {
-  width: 54px;
+  width: 58px;
   height: 9px;
   border-radius: 9px;
   background: rgba(43, 27, 61, 0.2);
@@ -422,7 +521,7 @@ a {
 
 .photo {
   width: 100%;
-  height: 150px;
+  height: 215px;
   border-radius: 18px;
   display: grid;
   place-items: center;
